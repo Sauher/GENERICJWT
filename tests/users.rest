@@ -1,98 +1,12 @@
-@host =http://localhost
-@port = 3000
-
-@url = {{host}}:{{port}}
-
-
-### GET users
-GET {{url}}/users
+### Get all records from table
+GET http://localhost:3000/users
 Content-Type: application/json
-
-
-### GET user by id
-GET {{url}}/users/1
-Content-Type: application/json
-
-
-### ADD user
-POST  {{url}}/users
-Content-Type: application/json
-
-{
-    "name" : "Név2",
-    "email": "email",
-    "password": "jelszo1",
-    "role": "user",
-    "phone": "4352342362",
-    "address": "adress"
-}
-
-
-### UPDATE user
-PATCH {{url}}/users/1
-Content-Type: application/json
-
-{
-    "kategoriaNev":"Ételkék"
-}
-
-
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoxLCJuYW1lIjoiZ2l0aWdub3JhIiwiZW1haWwiOiJnaXRpZ25vcmFAdHVyci5odSIsInBhc3N3b3JkIjoiYjQ0ZGRhMWRhZGQzNTE5NDhmY2FjZTE4NTZlZDk3MzY2ZTY3OTIzOSIsInBob25lIjoiIiwiYWRkcmVzcyI6IiIsInJvbGUiOiJhZG1pbiIsImNyZWF0ZWRBdCI6IjIwMjYtMDEtMDVUMDk6MzA6MDkuMDAwWiIsInN0YXR1cyI6MH0sImlhdCI6MTc2ODM5MDEzMSwiZXhwIjoxNzY4MzkwMTkxfQ.qANFWQ26P9qg0s_zX3LgX-oFqiylEVn-O8wwQvIADU4
 ### LOGIN
-POST {{url}}/users/login
+POST http://localhost:3000/users/login
 Content-Type: application/json
 
 {
-    "email": "teszt@gmail.com",
-    "password": "123456"
-}
-
-
-### REGISTRATION
-POST {{url}}/users/registration
-Content-Type: application/json
-
-{
-    "name":"béla",
-    "email": "bela@email",
-    "password": "titkosJelszo123",
-    "confirm": "titkosJelszo123"
-}
-
-
-
-
-### (X feltételes lekérdezés)
-GET {{url}}/users/name/eq/béla
-Content-Type: application/json
-
-### (Pizza)
-GET {{url}}/order_items/pizza_id/3
-Content-Type: application/json
-
-
-### EMAIL
-POST {{url}}/sendmail
-Content-Type: application/json
-
-{
-    "to" : "dirig82884@agenra.com",
-    "subject" : "Teszt subject",
-    "message" : "Teszt üzenet"
-}
-
-### EMAIL
-POST {{url}}/sendmail
-Content-Type: application/json
-
-{
-    "template" : "registration",
-    "to" : "rekdavid@turr.hu",
-    "subject" : "laszti 🏐",
-    "data":{
-        "username":"Sándor",
-        "email":"sanyi@gmail.com",
-        "password" : "Titkos123",
-        "url" : "https://localhost:4200",
-        "csapat" : "Cisco123"
-    }
+    "email": "gitignora@turr.hu",
+    "password": "Abcd1234"
 }

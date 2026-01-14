@@ -1,8 +1,8 @@
 {
-  "name": "loginbackend",
+  "name": "Generic JWT API",
   "version": "1.0.0",
-  "description": "Generic API",
-  "main": "index.js",
+  "description": "Generic API + JWT",
+  "main": "server",
   "scripts": {
     "dev": "nodemon server",
     "start": "node server"
@@ -16,6 +16,7 @@
     "ejs": "^3.1.10",
     "express": "^5.1.0",
     "fs": "^0.0.1-security",
+    "jsonwebtoken": "^9.0.3",
     "multer": "^2.0.2",
     "mysql": "^2.18.1",
     "nodemailer": "^7.0.10",

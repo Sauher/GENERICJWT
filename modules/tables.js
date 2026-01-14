@@ -12,6 +12,8 @@ const { error } = require('console');
 const nodemailer = require('nodemailer')
 const ejs = require('ejs')
 
+const { generateToken,verifyToken,authenticate} = require('../utils/jwt')
+
 
 var transporter = nodemailer.createTransport({
     host: process.env.SMTP_HOST,
@@ -43,7 +45,7 @@ const updload = multer({
 });
 
 // Select all from: table
-router.get('/:table',(req,res)=>{
+router.get('/:table', authenticate, (req,res)=>{
     const table = req.params.table;
     query(`SELECT * FROM ${table}`, [], (error, results) =>{
         if (error) throw res.status(500).json({error:error.message});
@@ -174,7 +176,9 @@ router.post('/:table/login',(req,res)=>{
             res.status(400).send({error: 'Tiltott felhasználó!'})
             return
         }
-        res.status(200).json(results)
+
+        const token = generateToken({user: results[0]});
+        res.status(200).json({ token })
     }, req);
 })
 
