@@ -1,8 +1,13 @@
+@access_token = {{login.response.body.token}}
+
 ### Get all records from table
 GET http://localhost:3000/users
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoxLCJuYW1lIjoiZ2l0aWdub3JhIiwiZW1haWwiOiJnaXRpZ25vcmFAdHVyci5odSIsInBhc3N3b3JkIjoiYjQ0ZGRhMWRhZGQzNTE5NDhmY2FjZTE4NTZlZDk3MzY2ZTY3OTIzOSIsInBob25lIjoiIiwiYWRkcmVzcyI6IiIsInJvbGUiOiJhZG1pbiIsImNyZWF0ZWRBdCI6IjIwMjYtMDEtMDVUMDk6MzA6MDkuMDAwWiIsInN0YXR1cyI6MH0sImlhdCI6MTc2ODM5MDEzMSwiZXhwIjoxNzY4MzkwMTkxfQ.qANFWQ26P9qg0s_zX3LgX-oFqiylEVn-O8wwQvIADU4
+Authorization: Bearer {{access_token}}
+
 ### LOGIN
+
+# @name login
 POST http://localhost:3000/users/login
 Content-Type: application/json
 
@@ -10,3 +15,7 @@ Content-Type: application/json
     "email": "gitignora@turr.hu",
     "password": "Abcd1234"
 }
+### Get one record from table by :id
+GET http://localhost:3000/users/1
+Content-Type: application/json
+Authorization: Bearer {{access_token}}

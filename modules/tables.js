@@ -54,7 +54,7 @@ router.get('/:table', authenticate, (req,res)=>{
 })
 
 // Select one record from table by : id
-router.get('/:table/:id',(req,res)=>{
+router.get('/:table/:id', authenticate,(req,res)=>{
     const table = req.params.table;
     const id = req.params.id
     query(`SELECT * FROM ${table} WHERE id=?`, [id], (error, results) =>{
@@ -64,7 +64,7 @@ router.get('/:table/:id',(req,res)=>{
 })
 
 
-router.get('/:table/:column/:id',(req,res)=>{
+router.get('/:table/:column/:id', authenticate,(req,res)=>{
     const table = req.params.table;
     const column = req.params.column
     const order_id = req.params.id
@@ -76,7 +76,7 @@ router.get('/:table/:column/:id',(req,res)=>{
 })
 
 //SELECT RECORDS FROM TABLE by field
-router.get('/:table/:field/:op/:value', (req, res) => {
+router.get('/:table/:field/:op/:value', authenticate, (req, res) => {
     let table = req.params.table;
     let field = req.params.field;
     let op = getOP(req.params.op);
@@ -219,7 +219,7 @@ router.post('/:table/registration',(req,res)=>{
 })
 
 // Add new record to table
-router.post('/:table',(req,res)=>{
+router.post('/:table', authenticate,(req,res)=>{
     let table = req.params.table;
     let fields = Object.keys(req.body).join(',');
     let values = "'" + Object.values(req.body).join("','") + "'";
@@ -231,7 +231,7 @@ router.post('/:table',(req,res)=>{
 
 
 // Update records in table
-router.patch('/:table/:id',(req,res)=>{
+router.patch('/:table/:id', authenticate,(req,res)=>{
     let table = req.params.table;
     let id = req.params.id;
     // If the request contains a password field, hash it before updating
@@ -255,7 +255,7 @@ router.patch('/:table/:id',(req,res)=>{
 })
 
 //DELETE UPLOADED FILE
-router.delete('/image/:filename',(req,res) => {
+router.delete('/image/:filename', authenticate,(req,res) => {
     let filename = req.params.filename;
     let path = path.join(__dirname,'/uploads/');
 
@@ -270,7 +270,7 @@ router.delete('/image/:filename',(req,res) => {
 
 
 // DELETE one record from table by : id
-router.delete('/:table/:id',(req,res)=>{
+router.delete('/:table/:id', authenticate,(req,res)=>{
     const table = req.params.table;
     const id = req.params.id
     query(`DELETE FROM ${table} WHERE id=?`, [id], (error, results) =>{
@@ -278,7 +278,7 @@ router.delete('/:table/:id',(req,res)=>{
         res.status(200).json(results)
     }, req);
 })
-router.delete('/:table/:field/:op/:value', (req, res) => {
+router.delete('/:table/:field/:op/:value', authenticate, (req, res) => {
     let table = req.params.table;
     let field = req.params.field;
     let op = getOP(req.params.op);

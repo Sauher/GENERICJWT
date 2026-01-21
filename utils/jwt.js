@@ -5,7 +5,7 @@ var token = jwt.sign(process.env.ACCESS_TOKEN_SECRET, 'your_jwt_secret');
 
 function generateToken(payload){
     const secret = ensureToken()
-    return jwt.sign(payload, secret, { expiresIn: '60s' });
+    return jwt.sign(payload, secret, { expiresIn: '1h' });
 }
 
 function verifyToken(token){
